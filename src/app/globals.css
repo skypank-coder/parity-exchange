@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* PARITY — instrument-grade tokens. Amber is the signature (value/settlement).
+   Green/red are reserved STRICTLY for price direction (semantic, never decor). */
+:root {
+  --ink: #0a0b0e; /* base, cold near-black */
+  --surface: #121419;
+  --line: #232831; /* hairline dividers */
+  --text-hi: #e9ecf1;
+  --text-lo: #888f9c;
+  --signal: #e8b04b; /* phosphor amber — spend boldness only here */
+  --up: #3fb68b; /* semantic only — price up */
+  --down: #e5604d; /* semantic only — price down */
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-text-hi: var(--text-hi);
+  --color-text-lo: var(--text-lo);
+  --color-signal: var(--signal);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+}
+
+html {
+  background: var(--ink);
+  color: var(--text-hi);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text-hi);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+@layer utilities {
+  /* Every number is tabular Geist Mono — the ledger feel. */
+  .num,
+  .tabular {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* faint blueprint grid backdrop (uses --line, no new colors) */
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(35, 40, 49, 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(35, 40, 49, 0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
