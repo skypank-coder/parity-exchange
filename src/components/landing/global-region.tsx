@@ -5,8 +5,8 @@ import { Section } from "./section"
 import { Reveal } from "./reveal"
 
 const REGIONS = [
-  { code: "AP-NORTHEAST-1", city: "Tokyo", x: 360, y: 150, lat: "35.6762° N" },
-  { code: "AP-NORTHEAST-2", city: "Seoul", x: 150, y: 110, lat: "37.5665° N" },
+  { code: "AP-NORTHEAST-1", city: "Tokyo", x: 360, y: 150, lat: "35.6762° N", live: true },
+  { code: "AP-NORTHEAST-2", city: "Seoul", x: 150, y: 110, lat: "37.5665° N", live: false },
 ]
 
 export function GlobalRegion() {
@@ -16,21 +16,23 @@ export function GlobalRegion() {
     <Section id="global" name="Global">
       <Reveal>
         <h2 className="max-w-3xl text-balance text-3xl font-medium leading-tight tracking-tight text-text-hi sm:text-4xl md:text-5xl">
-          Two regions, one truth.{" "}
-          <span className="font-serif italic text-signal">Active-active</span>, not standby.
+          Live in one region.{" "}
+          <span className="font-serif italic text-signal">Multi-region</span> by design.
         </h2>
       </Reveal>
       <Reveal delay={0.1}>
         <p className="mt-6 max-w-xl text-pretty leading-relaxed text-text-lo">
-          Tokyo and Seoul both take writes. A trade placed in either region settles against the same
-          committed ledger — no primary to fail over, no replica lag to reason about.
+          Parity runs today on a single Aurora DSQL region in Tokyo — strong consistency under
+          contention, no clearinghouse. DSQL&apos;s active-active multi-region (same-continent, e.g.
+          Tokyo + Seoul) is a configuration change away, not a re-architecture: the same
+          distinct-row, OCC-safe ledger extends across regions unchanged.
         </p>
       </Reveal>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-stretch">
         <Reveal className="h-full">
           <div className="blueprint-grid relative overflow-hidden rounded-lg border border-line bg-surface/60">
-            <svg viewBox="0 0 480 260" className="h-full w-full" role="img" aria-label="Active-active settlement between Tokyo and Seoul regions">
+            <svg viewBox="0 0 480 260" className="h-full w-full" role="img" aria-label="Single-region today in Tokyo, multi-region-ready active-active design extending to Seoul">
               {/* settlement arc */}
               <path
                 d="M150 110 Q255 20 360 150"
@@ -114,7 +116,9 @@ export function GlobalRegion() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono text-xs text-up">accepting writes</p>
+                    <p className={`font-mono text-xs ${r.live ? "text-up" : "text-text-lo"}`}>
+                      {r.live ? "live · accepting writes" : "multi-region ready"}
+                    </p>
                     <p className="font-mono text-[11px] text-text-lo tabular">{r.lat}</p>
                   </div>
                 </div>
@@ -128,8 +132,9 @@ export function GlobalRegion() {
                   Strong consistency
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-text-lo">
-                  Both regions read and write the same committed state. A position is identical the
-                  instant it&apos;s queried from Tokyo or Seoul.
+                  Today: single-region strong consistency under contention — proven by 200+
+                  concurrent trades netting to exactly zero. The same OCC model extends to
+                  active-active multi-region with no code changes.
                 </p>
               </div>
             </Reveal>
