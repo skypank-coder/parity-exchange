@@ -6,7 +6,7 @@
 
 Binary YES/NO prediction markets · a central limit order book per market · matching, ledger, and settlement in one strongly-consistent transaction.
 
-[**▶ Live app**](https://parity-exchange.vercel.app) · [**Consistency proof (live JSON)**](https://parity-exchange.vercel.app/api/proof) · [Markets](https://parity-exchange.vercel.app/markets)
+[**🎥 Demo video**](https://youtu.be/AD6ywgv9ZEA) · [**▶ Live app**](https://parity-exchange.vercel.app) · [**Consistency proof (live JSON)**](https://parity-exchange.vercel.app/api/proof) · [Markets](https://parity-exchange.vercel.app/markets) · [**Writeup (dev.to)**](https://dev.to/saatwik_kumaryadav_8b656/designing-a-strongly-consistent-event-exchange-on-amazon-aurora-dsql-2bi)
 
 `Aurora DSQL` · `Next.js (App Router)` · `TypeScript` · `Vercel` · H0 Hackathon · Track 1 (Monetizable B2C)
 
@@ -69,13 +69,15 @@ npx tsx scripts/stress.ts
 
 ## Screenshots
 
-> Drop images into [`docs/screenshots/`](docs/screenshots/) with these exact filenames and they'll render here.
+**Architecture** — solid = shipped, dashed = roadmap:
+
+![Architecture](docs/screenshots/architecture.png)
 
 | Aurora DSQL cluster (AWS console) | Live trading page |
 |---|---|
 | ![DSQL cluster](docs/screenshots/dsql-cluster.png) | ![Trading](docs/screenshots/trading.png) |
 
-| Live consistency proof | Vercel deployment |
+| Live consistency proof (`/api/proof`) | Vercel deployment |
 |---|---|
 | ![Proof](docs/screenshots/proof-endpoint.png) | ![Vercel](docs/screenshots/vercel-project.png) |
 
