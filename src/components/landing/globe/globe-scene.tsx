@@ -7,6 +7,9 @@ import * as THREE from "three"
 // Locked tokens — keep instrument-grade.
 const LINE = "#232831"
 const SIGNAL = "#e8b04b"
+// Dot-grid Earth: --line is invisible on --ink, so use a faint but visible
+// blue-gray for the sphere points (still quiet, still instrument-grade).
+const DOT = "#5b6577"
 
 const TOKYO: [number, number] = [35.7, 139.7]
 const SEOUL: [number, number] = [37.6, 127.0]
@@ -53,7 +56,7 @@ function DottedEarth() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial color={LINE} size={0.018} sizeAttenuation transparent opacity={0.95} />
+      <pointsMaterial color={DOT} size={0.021} sizeAttenuation transparent opacity={0.85} />
     </points>
   )
 }
