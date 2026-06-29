@@ -19,6 +19,7 @@ function Box({
   h,
   title,
   sub,
+  dashed,
 }: {
   x: number
   y: number
@@ -26,10 +27,21 @@ function Box({
   h: number
   title: string
   sub?: string
+  dashed?: boolean
 }) {
   return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={8} fill={SURFACE} stroke={LINE} strokeWidth={1} />
+    <g opacity={dashed ? 0.78 : 1}>
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={8}
+        fill={SURFACE}
+        stroke={dashed ? TEXT_LO : LINE}
+        strokeWidth={1}
+        strokeDasharray={dashed ? "4 3" : undefined}
+      />
       <text
         x={x + w / 2}
         y={sub ? y + h / 2 - 4 : y + h / 2 + 4}
@@ -51,6 +63,18 @@ function Box({
           fontFamily="var(--font-geist-mono), monospace"
         >
           {sub}
+        </text>
+      )}
+      {dashed && (
+        <text
+          x={x + w - 7}
+          y={y + 12}
+          textAnchor="end"
+          fontSize={6.5}
+          fill={SIGNAL}
+          fontFamily="var(--font-geist-mono), monospace"
+        >
+          ROADMAP
         </text>
       )}
     </g>
@@ -102,13 +126,14 @@ export function ArchDiagram() {
       </defs>
 
       {/* ---- AI market agent (side node, top) ---- */}
-      <Box x={330} y={26} w={170} h={52} title="AI market agent" sub="Vercel Cron" />
-      <Callout x={510} y={44} lines={["creates markets", "+ seeds liquidity"]} />
+      <Box x={330} y={26} w={170} h={52} title="AI market agent" sub="Vercel Cron" dashed />
+      <Callout x={510} y={44} lines={["creates markets", "+ seeds liquidity", "(roadmap)"]} />
       <motion.path
         d="M 415 78 L 415 124"
         fill="none"
-        stroke={LINE}
+        stroke={TEXT_LO}
         strokeWidth={1.5}
+        strokeDasharray="4 3"
         markerEnd="url(#arrow)"
         variants={reduce ? undefined : draw}
         custom={3}
@@ -197,7 +222,7 @@ export function ArchDiagram() {
         viewport={{ once: true, margin: "-60px" }}
       />
       <Box x={520} y={320} w={150} h={48} title="Tokyo" sub="ap-northeast-1" />
-      <Box x={716} y={320} w={150} h={48} title="Seoul" sub="ap-northeast-2" />
+      <Box x={716} y={320} w={150} h={48} title="Seoul" sub="ap-northeast-2" dashed />
 
       {/* bidirectional active-active replication */}
       <motion.path
@@ -205,6 +230,7 @@ export function ArchDiagram() {
         fill="none"
         stroke={SIGNAL}
         strokeWidth={1.5}
+        strokeDasharray="4 3"
         markerEnd="url(#arrowSig)"
         markerStart="url(#arrowSig)"
         initial={reduce ? { opacity: 0.9 } : { opacity: 0 }}
@@ -212,7 +238,7 @@ export function ArchDiagram() {
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 1.4, delay: 1.4, ease: "easeInOut", repeat: reduce ? 0 : Infinity, repeatDelay: 1.2 }}
       />
-      <Callout x={693} y={398} anchor="middle" lines={["active-active", "strong consistency"]} />
+      <Callout x={693} y={398} anchor="middle" lines={["active-active", "strong consistency", "(roadmap)"]} />
 
       {/* ledger label tying it together */}
       <text x={40} y={300} fontFamily="var(--font-geist-mono), monospace" fontSize={9} fill={TEXT_LO}>
